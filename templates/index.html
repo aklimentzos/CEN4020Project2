@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellini College Course Schedule</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .table-container { background: white; padding: 2rem; border-radius: 10px; shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header-section { margin-bottom: 2rem; border-bottom: 2px solid #007bff; padding-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid mt-5 px-4">
+    <div class="table-container shadow-sm">
+        <div class="header-section d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="text-primary">Bellini College Scheduler</h1>
+                <p class="text-muted">Viewing all imported classes from the database</p>
+            </div>
+            <div class="badge bg-info text-dark p-2">
+                Total Classes: {{ classes|length }}
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>CRN</th>
+                        <th>Course</th>
+                        <th>Title</th>
+                        <th>Section</th>
+                        <th>Days</th>
+                        <th>Times</th>
+                        <th>Room</th>
+                        <th>Instructor</th>
+                        <th>TA Information</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cls in classes %}
+                    <tr>
+                        <td class="fw-bold">{{ cls.crn }}</td>
+                        <td><span class="badge bg-secondary">{{ cls.subj }} {{ cls.course_num }}</span></td>
+                        <td>{{ cls.title }}</td>
+                        <td>{{ cls.section }}</td>
+                        <td>{{ cls.days }}</td>
+                        <td><small>{{ cls.times }}</small></td>
+                        <td>{{ cls.room }}</td>
+                        <td>
+                            <div class="fw-bold">{{ cls.instructor }}</div>
+                            <small class="text-muted">{{ cls.instructor_email }}</small>
+                        </td>
+                        <td>
+                            <div class="small"><strong>Grad:</strong> {{ cls.grad_ta }}</div>
+                            <div class="small"><strong>UG:</strong> {{ cls.ug_ta }}</div>
+                        </td>
+                        <td>{{ cls.semester }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="10" class="text-center py-5">
+                            <h4 class="text-muted">No entries found in the database.</h4>
+                            <p>Make sure your Excel files are in the /uploads folder and app.py has run the import logic.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
