@@ -79,5 +79,6 @@ if __name__ == '__main__':
         db.create_all()
         print("Database created!")
         import_data('Bellini Classes S25.xlsx', 'Spring 2025')
-        Timer(1.5, open_browser).start()
+        if not os.environ.get("WERKZEUG_RUN_MAIN"):
+            Timer(1.5, open_browser).start()
     app.run(debug=True)
